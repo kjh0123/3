@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>컴퓨터구조 퀴즈 (9~14주차)</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--text:#1d2733;--sub:#5b6878;--line:#dbe3ec;--accent:#1f5fae;--ok:#1b7f3b;--okbg:#e2f5e8;--no:#b3261e;--nobg:#fde7e5;--tag:#e8f0fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161e;--card:#18212c;--text:#e6ebf1;--sub:#9aa8b8;--line:#2a3646;--accent:#6aa7f0;--ok:#7bd99a;--okbg:#17352358;--no:#ff9a92;--nobg:#4a1f1d88;--tag:#1f2e44;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161e;--card:#18212c;--text:#e6ebf1;--sub:#9aa8b8;--line:#2a3646;--accent:#6aa7f0;--ok:#7bd99a;--okbg:#17352358;--no:#ff9a92;--nobg:#4a1f1d88;--tag:#1f2e44;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.w{max-width:720px;margin:auto;padding:24px 18px 60px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--sub);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--tag);color:var(--accent);padding:6px 14px;border-radius:99px;cursor:pointer;font-weight:600;font-size:.9rem}
+.chip.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.btn{border:0;background:var(--accent);color:var(--card);padding:10px 20px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer}
+.btn.g{background:var(--tag);color:var(--accent)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--sub);font-size:.85rem}
+.q{font-size:1.1rem;font-weight:700;margin:8px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--text);padding:11px 14px;border-radius:10px;margin:8px 0;font-size:.98rem;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.exp{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--tag);font-size:.93rem}
+.score{font-size:2.4rem;font-weight:800;color:var(--accent)}
+.wrong li{margin:6px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>컴퓨터구조 퀴즈</h1>
+<div class="sub">9~14주차 · 시험 12월 8일(화) 대비</div>
+
+<div class="card" id="start">
+<b>범위 선택</b>
+<div class="chips" id="chips"></div>
+<button class="btn" id="go" type="button">퀴즈 시작</button>
+<div class="sub" style="margin-top:10px">문제와 보기는 매번 섞입니다. 틀린 문제는 마지막에 복습할 수 있어요.</div>
+</div>
+
+<div class="card" id="qa" hidden>
+<div class="bar"><i id="pb"></i></div>
+<div class="meta"><span id="wk"></span><span id="pg"></span></div>
+<div class="q" id="qt"></div>
+<div id="os"></div>
+<div class="exp" id="ex" hidden></div>
+<div style="margin-top:14px"><button class="btn" id="nx" type="button" hidden>다음 문제</button></div>
+</div>
+
+<div class="card" id="res" hidden>
+<div class="sub">결과</div>
+<div class="score" id="sc"></div>
+<div id="wr"></div>
+<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" id="rw" type="button">틀린 문제만 다시</button>
+<button class="btn g" id="rs" type="button">처음으로</button>
+</div>
+</div>
+</div>
+
+<script>
+var Q=[
+[9,"멀티플렉서(MUX)에 대한 설명으로 옳은 것은?",["여러 입력선 중 하나를 선택해 출력선에 연결한다","하나의 입력을 여러 출력선에 동시에 복사한다","입력 2ⁿ개를 n비트 코드로 바꾼다","순차 논리회로의 일종이다"],0,"MUX는 선택선 값에 따라 한 입력을 골라 출력하는 조합논리회로(데이터 선택기)입니다."],
+[9,"1×4 디멀티플렉서에서 필요한 선택선의 개수는?",["1개","2개","3개","4개"],1,"출력 2ⁿ개를 고르려면 선택선 n개가 필요합니다. 4 = 2²이므로 2개(S₁, S₀)."],
+[9,"인에이블(E) 입력이 있는 2×4 디코더는 어떤 회로로 쓸 수 있는가?",["1×4 디멀티플렉서","4×1 멀티플렉서","가산기","비교기"],0,"E를 데이터 입력으로, A·B를 선택선으로 쓰면 1×4 디멀티플렉서가 됩니다."],
+[9,"MAR과 MBR의 설명으로 옳은 것은?",["MAR은 읽고 쓸 메모리 주소를, MBR은 읽거나 쓸 데이터를 임시 저장한다","MAR은 데이터를, MBR은 주소를 저장한다","둘 다 다음 명령어 주소를 저장한다","MAR은 ALU 결과를 저장한다"],0,"MAR = 주소 버스 쪽, MBR = 데이터 버스(워드 길이) 쪽입니다."],
+[9,"다음에 인출할 명령어의 주소를 저장하는 레지스터는?",["IR","PC","AC","SP"],1,"PC(프로그램 카운터)는 다음 명령 주소를 유지하고, 인출 후 명령 크기만큼 증가합니다. IR은 인출한 명령어 자체를 저장합니다."],
+[9,"산술·비교 결과가 0일 때 제로 플래그를 1로 설정하는 레지스터는?",["스택 포인터","누산기","플래그(상태) 레지스터","데이터 레지스터"],2,"플래그 레지스터(FR, SR, PSW)는 특정 조건 발생을 표시합니다."],
+[10,"원본 A의 하위 8비트만 새 값 C로 교체하려면 어떤 연산을 쓰는가?",["(A AND 마스크) OR C","A XOR C","A AND C","NOT A"],0,"AND 마스크로 하위 8비트를 0으로 지운 뒤(1 제거) OR로 새 값을 삽입합니다."],
+[10,"어떤 값을 1과 XOR하면?",["그대로","0이 된다","1이 된다","반대(보수) 값이 된다"],3,"XOR은 대칭적이라 1과 XOR하면 비트가 반전됩니다."],
+[10,"양의 정수를 왼쪽으로 3비트 시프트(오버플로 없음)하면?",["8로 나눈 값","8을 곱한 값","3을 곱한 값","변화 없음"],1,"왼쪽 k비트 시프트 = ×2ᵏ, 오른쪽 k비트 시프트 = ÷2ᵏ. 2³ = 8."],
+[10,"기억장치 계층에서 아래로 내려갈수록(레지스터 → 테이프) 나타나는 변화는?",["속도 증가, 비트당 가격 증가","속도 감소, 비트당 가격 감소, 용량 증가","속도 증가, 용량 증가","속도·가격·용량 모두 증가"],1,"위쪽일수록 빠르고 비싸고 용량이 작으며, 아래쪽일수록 느리고 싸고 용량이 큽니다."],
+[10,"기억장치 용량이 1024×8일 때 MAR과 MBR의 비트 수는?",["MAR 8, MBR 10","MAR 10, MBR 8","MAR 1024, MBR 8","MAR 10, MBR 1024"],1,"1024×8 = 2¹⁰×8 → 주소선(MAR) 10비트, 데이터선(MBR) 8비트."],
+[10,"용량이 2¹⁶×32인 기억장치의 MAR/MBR 비트 수는?",["MAR 16, MBR 32","MAR 32, MBR 16","MAR 65536, MBR 32","MAR 16, MBR 16"],0,"용량 = 2ⁿ×m에서 n = MAR, m = MBR."],
+[11,"캐시 히트율 H를 구하는 식은?",["캐시 미스 횟수 / 전체 액세스 횟수","캐시 히트 횟수 / 전체 기억장치 액세스 횟수","캐시 시간 / 주기억장치 시간","1 − 미스율의 역수"],1,"H = 캐시 히트 횟수 / 전체 기억장치 액세스 횟수. 미스율 = 1 − H."],
+[11,"Tc = 10ns, Tm = 100ns, H = 0.9일 때 평균 액세스 시간(근사식 Tₐ ≈ H·Tc + (1−H)·Tm)은?",["19ns","10ns","55ns","91ns"],0,"0.9×10 + 0.1×100 = 9 + 10 = 19ns."],
+[11,"배열을 순차 접근할 때 주로 활용되는 지역성과 이를 반영한 캐시 설계는?",["시간적 지역성 / LRU 교체","공간적 지역성 / 블록 단위 적재","시간적 지역성 / 블록 단위 적재","공간적 지역성 / LRU 교체"],1,"주변 주소를 곧 접근하는 성질이 공간적 지역성이고, 캐시는 블록(캐시 라인) 단위로 가져옵니다. LRU는 시간적 지역성 쪽입니다."],
+[11,"Write-back 방식의 특징으로 틀린 것은?",["캐시에만 쓰고 블록 교체 시 주기억장치에 갱신한다","주기억장치 쓰기 횟수가 줄어든다","캐시와 주기억장치 내용이 항상 같다","각 캐시 라인에 상태 비트가 필요하다"],2,"항상 같은 것은 Write-through의 장점입니다. Write-back은 내용이 서로 달라질 수 있습니다."],
+[12,"명령어 사이클의 순서는?",["해독 → 인출 → 실행","인출 → 해독 → 실행","인출 → 실행 → 해독","실행 → 인출 → 해독"],1,"명령어 인출 → 해독 → 실행 순서로 진행합니다."],
+[12,"마이크로 연산 그룹화 규칙으로 옳은 것은?",["순서와 무관하게 묶는다","MAR←(PC)는 MBR←M[MAR]보다 앞에 와야 하고, 같은 레지스터를 동시에 읽고 쓰면 안 된다","MBR←M[MAR]와 IR←MBR은 같은 단계에서 실행해야 한다","모든 연산은 한 단계에 몰아서 실행한다"],1,"순서 준수와 충돌 회피 두 가지 규칙이 있습니다."],
+[12,"분기 명령 때문에 이미 파이프라인에 들어온 뒤따르는 명령이 폐기되는 해저드는?",["데이터 해저드","제어 해저드","구조적 해저드","캐시 해저드"],1,"분기로 인한 속도 저하는 제어 해저드입니다."],
+[12,"두 명령이 동시에 ALU(또는 메모리·버스)를 사용하려 할 때 생기는 해저드는?",["구조적 해저드","데이터 해저드","제어 해저드","명령어 해저드"],0,"서로 다른 단계의 명령이 같은 장치를 동시에 쓰려는 상황이 구조적 해저드입니다."],
+[12,"앞 명령의 결과를 레지스터에 기록하기 전에 다음 명령이 그 값을 필요로 하는 상황은?",["제어 해저드","구조적 해저드","데이터 해저드(데이터 의존성)","인터럽트"],2,"앞 명령 결과가 다음 명령의 입력이 되는 데이터 의존성이 원인입니다."],
+[13,"병렬 처리가 등장한 배경으로 옳은 것은?",["메모리 가격이 올라서","클록 속도를 무한히 올릴 수 없고 트랜지스터 축소 시 발열 문제가 생겨서","명령어가 짧아져서","캐시가 필요 없어져서"],1,"회로 속도를 무한히 올릴 수 없고 발열 문제가 있어 병렬 처리로 관심이 옮겨갔습니다."],
+[13,"하이퍼 스레딩에 대한 설명으로 옳은 것은?",["물리 코어 1개를 운영체제에 논리 CPU 2개로 보이게 하며 실행 자원을 공유한다","코어를 실제로 2배로 늘린다","캐시를 없앤다","코어 추가보다 항상 성능이 좋다"],0,"실행 자원을 공유하므로 도움은 되지만 실제 코어를 추가하는 것만큼은 아닙니다."],
+[13,"하이퍼 스레딩을 지원하는 쿼드코어 CPU는 운영체제에 몇 개의 코어로 보이는가?",["4개","6개","8개","16개"],2,"논리 코어 2개씩이므로 4×2 = 8개(옥타코어)로 보입니다."],
+[13,"플린 분류에서 벡터·어레이 프로세서가 속하는 분류는?",["SISD","SIMD","MISD","MIMD"],1,"단일 명령으로 다중 데이터를 처리하는 SIMD입니다. 멀티미디어·이미지·렌더링에 활용됩니다."],
+[13,"플린 분류에서 병렬 처리 컴퓨터의 궁극적 목표이며 다중 프로세서·다중 컴퓨터로 나뉘는 것은?",["SISD","SIMD","MISD","MIMD"],3,"완전히 독립된 프로세서를 결합하는 MIMD입니다."],
+[13,"UMA 다중 프로세서에서 버스 경쟁(대기시간) 문제의 해결책은?",["클록 속도 낮추기","캐시와 개인 로컬 메모리 사용","공유 변수 늘리기","프로세서 수 늘리기"],1,"캐시와 private memory를 쓰고 공유 메모리에는 쓰기 가능한 공유 변수만 둡니다."],
+[14,"다중 컴퓨터의 특징으로 옳은 것은?",["밀결합, 공유 메모리, 프로그래밍이 쉽다","소결합, 메시지 전달, 구축은 쉽지만 프로그래밍은 어렵다","밀결합, 확장성이 낮다","소결합, 확장성이 낮고 구축이 어렵다"],1,"다중 컴퓨터는 각자 메모리 + 메시지 전달, 확장성이 높습니다(클러스터, MPP)."],
+[14,"인터럽트 우선순위가 높은 순서로 올바른 것은?",["SVC > 입출력 > 정전","정전 > 입출력 > SVC","입출력 > 정전 > 프로그램 검사","프로그램 검사 > 정전 > 기계 착오"],1,"정전 > 기계 착오 > 외부 신호 > 입출력 > 명령어 오류 > 프로그램 검사 > SVC."],
+[14,"인터럽트 서비스 루틴 종료 후 복귀에 필요한 최소 정보(콘텍스트)는?",["MAR과 MBR","PC와 상태 레지스터(PSWR)","IR과 AC","SP와 플래그 제외 전체"],1,"PC(다음 명령 주소)와 PSWR을 보존했다가 RETI로 복원합니다."],
+[14,"프로그램 상태를 보존하는 방법 중 가장 많이 쓰이며 인터럽트가 겹쳐도 LIFO로 복구되는 것은?",["인터럽트 서비스 루틴 내부 저장","주기억장치의 스택에 저장","별도의 레지스터 세트에 저장","인터럽트 벡터에 저장"],1,"스택 저장 방식입니다. 별도 레지스터 세트 방식은 저장 시간이 필요 없어 가장 빠릅니다."],
+[14,"소프트웨어 폴링 방식의 특징으로 옳은 것은?",["융통성이 크고 경제적이지만 반응 속도가 느리다","하드웨어가 추가되어 비경제적이다","응답 속도가 가장 빠르다","우선순위가 낮은 장치는 서비스를 못 받을 수 있다"],0,"프로그램으로 우선순위를 정해 융통성이 크고 추가 하드웨어가 없지만, 차례로 검사해 반응이 느립니다. 나머지는 데이지 체인의 특징입니다."],
+[14,"다중 인터럽트 요청선 방식의 단점은?",["요청 장치를 찾기 어렵다","장치마다 INTR·INTA 신호가 필요해 하드웨어가 복잡하고 연결 장치 수가 CPU 핀 수로 제한된다","우선순위를 정할 수 없다","반응 속도가 매우 느리다"],1,"장점은 요청 장치를 쉽게 찾는다는 점입니다."]
+];
+var W=[9,10,11,12,13,14],sel={},cur=[],i=0,sc=0,wrong=[],done=false;
+var $=function(x){return document.getElementById(x)};
+W.forEach(function(w){sel[w]=true;var b=document.createElement('button');b.type='button';b.className='chip on';b.textContent=w+'주차';b.onclick=function(){sel[w]=!sel[w];b.classList.toggle('on',sel[w])};$('chips').appendChild(b)});
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function start(list){if(!list.length){return}cur=sh(list);i=0;sc=0;wrong=[];$('start').hidden=true;$('res').hidden=true;$('qa').hidden=false;show()}
+function show(){done=false;var q=cur[i];$('wk').textContent=q[0]+'주차';$('pg').textContent=(i+1)+' / '+cur.length;$('pb').style.width=(i/cur.length*100)+'%';$('qt').textContent=q[1];$('ex').hidden=true;$('nx').hidden=true;$('nx').textContent=i==cur.length-1?'결과 보기':'다음 문제';
+var o=sh(q[2].map(function(t,k){return[t,k]}));$('os').innerHTML='';
+o.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=p[0];b.dataset.k=p[1];b.onclick=function(){pick(b,p[1])};$('os').appendChild(b)})}
+function pick(b,k){if(done)return;done=true;var q=cur[i];[].forEach.call($('os').children,function(c){c.disabled=true;if(+c.dataset.k===q[3])c.classList.add('ok')});
+if(k===q[3])sc++;else{b.classList.add('no');wrong.push(q)}
+$('ex').textContent=(k===q[3]?'정답! ':'오답. ')+q[4];$('ex').hidden=false;$('nx').hidden=false}
+$('go').onclick=function(){start(Q.filter(function(q){return sel[q[0]]}))};
+$('nx').onclick=function(){i++;if(i<cur.length){show()}else{fin()}};
+function fin(){$('qa').hidden=true;$('res').hidden=false;$('sc').textContent=sc+' / '+cur.length+' ('+Math.round(sc/cur.length*100)+'점)';
+var h='';if(wrong.length){h='<b>틀린 문제</b><ul class="wrong">'+wrong.map(function(q){return'<li>['+q[0]+'주] '+q[1]+'<br><span class="sub">정답: '+q[2][q[3]]+'</span></li>'}).join('')+'</ul>'}else{h='<p>전부 맞혔어요! 🎉</p>'}
+$('wr').innerHTML=h;$('rw').hidden=!wrong.length}
+$('rw').onclick=function(){start(wrong)};
+$('rs').onclick=function(){$('res').hidden=true;$('start').hidden=false};
+</script>
+</body>
+</html>
